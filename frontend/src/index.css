@@ -1,0 +1,365 @@
+/* Core Design System for Synapse */
+
+:root {
+  /* HSL Color Palette */
+  --bg-space: 220 25% 6%;         /* #090B11 */
+  --bg-panel: 220 25% 10%;        /* #111420 */
+  --bg-element: 220 20% 16%;      /* #1D2132 */
+  --bg-hover: 220 18% 22%;        /* #2D334C */
+  
+  --color-border: 220 20% 16%;    /* Subtle borders */
+  --color-border-glow: 220 20% 25%;
+  
+  --accent-base: 358 100% 62%;    /* Vibrant red-coral #ff3e46 */
+  --accent-glow: 358 100% 62% / 0.15;
+  
+  --cyan-base: 187 92% 45%;       /* Teal/Cyan #0ba5c9 */
+  --violet-base: 262 83% 66%;     /* Violet #9b51e0 */
+  
+  --text-primary: 210 40% 98%;    /* #f4f6fa */
+  --text-secondary: 215 15% 72%;  /* #afb7c4 */
+  --text-muted: 215 12% 48%;      /* #6b7382 */
+  
+  --success: 142 70% 45%;         /* Emerald #16a34a */
+  --warning: 38 92% 50%;          /* Amber #d97706 */
+  
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Reset and Core Layout */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: hsl(var(--bg-space));
+  color: hsl(var(--text-primary));
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: hsl(var(--text-primary));
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--bg-element));
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--bg-hover));
+}
+
+/* Premium Layout Components */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: radial-gradient(circle at 50% 0%, hsl(var(--bg-panel) / 0.5) 0%, hsl(var(--bg-space)) 100%);
+}
+
+/* Glassmorphism Panel/Card Base */
+.glass-panel {
+  background: hsl(var(--bg-panel) / 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid hsl(var(--color-border) / 0.5);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  transition: var(--transition-smooth);
+}
+
+.glass-panel:hover {
+  border-color: hsl(var(--color-border-glow) / 0.4);
+  box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.6);
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: 260px;
+  background: hsl(var(--bg-panel));
+  border-right: 1px solid hsl(var(--color-border));
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.sidebar-logo {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid hsl(var(--color-border) / 0.5);
+}
+
+.sidebar-logo h1 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, #fff 0%, hsl(var(--accent-base)) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sidebar-nav {
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: hsl(var(--text-secondary));
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+}
+
+.nav-item:hover, .nav-item.active {
+  color: hsl(var(--text-primary));
+  background: hsl(var(--bg-element));
+}
+
+.nav-item.active {
+  border-left: 3px solid hsl(var(--accent-base));
+  background: linear-gradient(90deg, hsl(var(--bg-element)) 0%, hsl(var(--bg-panel)) 100%);
+}
+
+.sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid hsl(var(--color-border) / 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Status Indicator */
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: hsl(var(--bg-space));
+  border-radius: 8px;
+  font-size: 12px;
+  border: 1px solid hsl(var(--color-border));
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.online {
+  background: hsl(var(--success));
+  box-shadow: 0 0 10px hsl(var(--success));
+}
+
+.status-dot.offline {
+  background: hsl(var(--warning));
+  box-shadow: 0 0 10px hsl(var(--warning));
+}
+
+/* Main Workspace */
+.workspace {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.workspace-header {
+  height: 70px;
+  padding: 0 32px;
+  border-bottom: 1px solid hsl(var(--color-border));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: hsl(var(--bg-space) / 0.3);
+  backdrop-filter: blur(12px);
+  z-index: 5;
+}
+
+.workspace-title h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.workspace-content {
+  flex-grow: 1;
+  padding: 32px;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Button UI Components */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: var(--transition-bounce);
+  font-size: 14px;
+}
+
+.btn-primary {
+  background: hsl(var(--accent-base));
+  color: white;
+  box-shadow: 0 4px 15px -3px hsl(var(--accent-base) / 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px -2px hsl(var(--accent-base) / 0.5);
+  background: hsl(var(--accent-base) / 0.95);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: hsl(var(--bg-element));
+  color: hsl(var(--text-primary));
+  border-color: hsl(var(--color-border));
+}
+
+.btn-secondary:hover {
+  background: hsl(var(--bg-hover));
+}
+
+/* Form Controls */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: hsl(var(--text-secondary));
+  letter-spacing: 0.02em;
+}
+
+.form-input {
+  background: hsl(var(--bg-panel));
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: white;
+  transition: var(--transition-smooth);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: hsl(var(--accent-base));
+  box-shadow: 0 0 0 3px hsl(var(--accent-glow));
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Pill Tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.tag-cyan {
+  background: hsl(var(--cyan-base) / 0.1);
+  color: hsl(var(--cyan-base));
+  border: 1px solid hsl(var(--cyan-base) / 0.2);
+}
+
+.tag-violet {
+  background: hsl(var(--violet-base) / 0.1);
+  color: hsl(var(--violet-base));
+  border: 1px solid hsl(var(--violet-base) / 0.2);
+}
+
+.tag-accent {
+  background: hsl(var(--accent-base) / 0.1);
+  color: hsl(var(--accent-base));
+  border: 1px solid hsl(var(--accent-base) / 0.2);
+}
+
+/* Grid helper classes */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+.col-12 { grid-column: span 12; }
+.col-8 { grid-column: span 8; }
+.col-6 { grid-column: span 6; }
+.col-4 { grid-column: span 4; }
+.col-3 { grid-column: span 3; }
+
+/* Micro-animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animated-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

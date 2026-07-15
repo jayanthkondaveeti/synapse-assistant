@@ -1,0 +1,139 @@
+{
+  "meetings": [
+    {
+      "id": "meeting_aurora_db",
+      "title": "Project Aurora Database Sync",
+      "date": "2026-07-10",
+      "duration": "45m",
+      "transcriptText": "Alice Chen: Thanks everyone for joining the Project Aurora database migration sync. Today we need to lock down our storage engine and migration pathway.\n\nBob Miller: From my testing, PostgreSQL handles our relational profiles much better than MongoDB, especially for joins across user workspaces. I'd recommend PostgreSQL.\n\nCharlie Smith: I agree. PostgreSQL gives us strong ACID guarantees. What about caching? Our query load will spike.\n\nBob Miller: We can spin up a Redis cluster. I can configure that in staging this week.\n\nAlice Chen: Sounds perfect. Let's decide on PostgreSQL and Redis. Now, for schema updates, how do we handle versioning?\n\nCharlie Smith: Prisma migrations seem clean. I ran some performance tests on postgres reads and they look really solid. I've finished the benchmark tests and marked that as completed.\n\nAlice Chen: Great, thanks Charlie. I'll write the initial Prisma schema migration scripts by July 20th. Let's review staging setup by Friday.",
+      "summary": "The team aligned on the database migration plan for Project Aurora. We decided to use PostgreSQL for relational storage and Redis for session cache. The primary challenge discussed was schema versioning and migrating existing active user sessions without downtime.",
+      "decisions": [
+        "Use PostgreSQL for core relational storage in Project Aurora.",
+        "Deploy Redis for caching session data.",
+        "Adopt migrations-based schema updates via Prisma ORM."
+      ],
+      "talkingPoints": [
+        "Database engine comparisons (PostgreSQL vs MongoDB)",
+        "Session management caching strategies",
+        "Prisma migrations and rollback safety",
+        "Zero-downtime deploy window timings"
+      ],
+      "people": [
+        "Alice Chen",
+        "Bob Miller",
+        "Charlie Smith"
+      ],
+      "topics": [
+        "Project Aurora",
+        "Database Migration",
+        "Caching Strategy"
+      ]
+    },
+    {
+      "id": "meeting_ui_kickoff",
+      "title": "UI Refresh Kickoff",
+      "date": "2026-07-12",
+      "duration": "30m",
+      "transcriptText": "Diana Prince: Welcome to the UI Refresh kickoff. We are planning to overhaul our dashboard and add native dark mode support.\n\nAlice Chen: Excellent. Let's make sure we use a clean design system. HSL variables will give us the most flexibility.\n\nEvan Wright: I can review contrast ratios to make sure we hit WCAG AA standards. We don't want accessibility issues.\n\nDiana Prince: Good point. Let's commit to HSL variables and WCAG AA. I'll draft the dark-mode color palette this week, by the 16th.\n\nEvan Wright: I'll audit the existing layout contrast and file tasks by next week, July 22nd.\n\nAlice Chen: I already reviewed the user profile mockups yesterday and they look good, so we are clear to proceed with that segment. Let's schedule our next review for Wednesday.",
+      "summary": "Kickoff meeting for the global stylesheet revamp and dark mode support. We reviewed design mockups, aligned on using HSL custom variables for our design system, and set up a plan to audit accessibility compliance (WCAG AA).",
+      "decisions": [
+        "Utilize HSL custom variables for the dark mode color tokens.",
+        "Target WCAG AA compliance as the baseline for the refresh.",
+        "Schedule weekly UX audit reviews on Wednesdays."
+      ],
+      "talkingPoints": [
+        "Design system variable name alignment",
+        "WCAG contrast requirements for dark mode",
+        "CSS vs Tailwind for standardizing layouts",
+        "Design review scheduling"
+      ],
+      "people": [
+        "Alice Chen",
+        "Diana Prince",
+        "Evan Wright"
+      ],
+      "topics": [
+        "UI Revamp",
+        "Accessibility",
+        "Design System"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task_aurora_1",
+      "meetingId": "meeting_aurora_db",
+      "meetingTitle": "Project Aurora Database Sync",
+      "meetingDate": "2026-07-10",
+      "description": "Create Prisma DB schema migration script",
+      "assignee": "Alice Chen",
+      "deadline": "2026-07-20",
+      "status": "In Progress"
+    },
+    {
+      "id": "task_aurora_2",
+      "meetingId": "meeting_aurora_db",
+      "meetingTitle": "Project Aurora Database Sync",
+      "meetingDate": "2026-07-10",
+      "description": "Configure Redis instance in staging environment",
+      "assignee": "Bob Miller",
+      "deadline": "2026-07-15",
+      "status": "Todo"
+    },
+    {
+      "id": "task_aurora_3",
+      "meetingId": "meeting_aurora_db",
+      "meetingTitle": "Project Aurora Database Sync",
+      "meetingDate": "2026-07-10",
+      "description": "Run benchmark tests for PostgreSQL read performance",
+      "assignee": "Charlie Smith",
+      "deadline": "2026-07-18",
+      "status": "Done"
+    },
+    {
+      "id": "task_ui_1",
+      "meetingId": "meeting_ui_kickoff",
+      "meetingTitle": "UI Refresh Kickoff",
+      "meetingDate": "2026-07-12",
+      "description": "Create dark-mode HSL color palette draft",
+      "assignee": "Diana Prince",
+      "deadline": "2026-07-16",
+      "status": "In Progress"
+    },
+    {
+      "id": "task_ui_2",
+      "meetingId": "meeting_ui_kickoff",
+      "meetingTitle": "UI Refresh Kickoff",
+      "meetingDate": "2026-07-12",
+      "description": "Run accessibility contrast audit on existing dashboard",
+      "assignee": "Evan Wright",
+      "deadline": "2026-07-22",
+      "status": "Todo"
+    },
+    {
+      "id": "task_ui_3",
+      "meetingId": "meeting_ui_kickoff",
+      "meetingTitle": "UI Refresh Kickoff",
+      "meetingDate": "2026-07-12",
+      "description": "Approve design mockups for user profiles page",
+      "assignee": "Alice Chen",
+      "deadline": "2026-07-14",
+      "status": "Done"
+    }
+  ],
+  "people": [
+    "Alice Chen",
+    "Bob Miller",
+    "Charlie Smith",
+    "Diana Prince",
+    "Evan Wright"
+  ],
+  "topics": [
+    "Project Aurora",
+    "Database Migration",
+    "Caching Strategy",
+    "UI Revamp",
+    "Accessibility",
+    "Design System"
+  ]
+}
